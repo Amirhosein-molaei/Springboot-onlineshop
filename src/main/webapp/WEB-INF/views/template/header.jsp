@@ -60,6 +60,7 @@
                         <li class=""><a href="#">Green Online Shop</a></li>
                         <li ><a href="<c:url value="/" />"><spring:message code="home.page"/></a></li>
                         <li><a href="<c:url value="/product/productList/Laptop/1" />"><spring:message code="product.page"/></a></li>
+                        <li><a href="<c:url value="/admin" />"><spring:message code="admin.page"/></a></li>
                         <li><a href="<c:url value="/about" />"><spring:message code="about.page"/></a></li>
                         <li><a href="<c:url value="/contact" />"><spring:message code="contact.page"/></a></li>
 
@@ -107,7 +108,7 @@
                         <c:if test="${pageContext.request.userPrincipal.name == null}">
 
                             <li> <a href="<c:url  value="/login"/>"><spring:message code="login.page"/></a>   </li>
-                            <li> <a href="<c:url  value="/customer/register"/>"><spring:message code="register.page"/></a>   </li>
+                            <li> <a href="<c:url  value="/dummy/register"/>"><spring:message code="register.page"/></a>   </li>
                         </c:if>
 
 

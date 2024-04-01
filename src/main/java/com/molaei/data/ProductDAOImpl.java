@@ -7,6 +7,9 @@ import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import javax.persistence.EntityManager;
+import javax.persistence.Lob;
+import javax.persistence.PersistenceContext;
 import java.util.List;
 
 @Repository
@@ -15,6 +18,9 @@ public class ProductDAOImpl implements ProductDAO{
     @Autowired
     SessionFactory sessionFactory;
 
+    @PersistenceContext
+    EntityManager entityManager;
+
     public void save(Product product) {
         Session session = getSession();
         session.save(product);
@@ -22,19 +28,25 @@ public class ProductDAOImpl implements ProductDAO{
     }
 
     public List<Product> findAll() {
-        Session session = getSession();
-        Query from_product = session.createQuery("from Product");
-        List<Product> products = from_product.list();
-        session.close();
-        return products;
+        try(Session session = getSession()) {
+            Query from_product = session.createQuery("from Product");
+            List<Product> list = from_product.list();
+            return list;
+        }
     }
 
     @Override
-    public void delete(int id) {
-        Session session = getSession();
-        Product p = session.get(Product.class, id);
-        session.delete(p);
-        session.close();
+    public void delete(Long productId) {
+        Product product = entityManager.find(Product.class, productId);
+        entityManager.remove(product);
+        entityManager.close();
+    }
+
+    @Override
+    public Product find(long productId) {
+        Product product = entityManager.find(Product.class, productId);
+        entityManager.close();
+        return product;
     }
 
     private Session getSession(){

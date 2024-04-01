@@ -26,48 +26,4 @@ public class ProductController {
 
     ProductService service;
 
-    @GetMapping("/show")
-    public String show(@ModelAttribute("dto") ProductDTO productDTO){
-        return "product-show";
-    }
-
-    @PostMapping(value = "/save")
-    public String save(@ModelAttribute("dto") @Valid ProductDTO productDTO, BindingResult bindingResult, Locale locale){
-
-//        source.getMessage("error.name", new Locale(locale.getCountry()));
-
-        if (bindingResult.hasErrors()){
-            return "product-show";
-        }
-        log.debug(productDTO);
-        service.save(productDTO);
-        return "redirect:/";
-    }
-
-    @GetMapping(value = "/get-all")
-    public ModelAndView getAll(ModelAndView modelAndView){
-        modelAndView.setViewName("product-list");
-        List<ProductDTO> productDTOList = service.findAll();
-        modelAndView.addObject("list", productDTOList);
-        return modelAndView;
-    }
-
-//    @GetMapping("/detail")
-//    public String detailWithQueryString(@RequestParam("id") int dummy){
-//        logger.debug(dummy);
-//        return "product-detail";
-//    }
-
-    @GetMapping("/detail/{id}")
-    public String detailWithPathParam(@PathVariable("id") int id){
-        log.debug(id);
-        //TODO get the product and add it to model and then dispatch it ti the view
-        return "product-detail";
-    }
-
-    @GetMapping("/delete")
-    public String delete(ProductDTO.DELETE dto){
-        service.delete(dto);
-        return "redirect:/product/get-all";
-    }
 }

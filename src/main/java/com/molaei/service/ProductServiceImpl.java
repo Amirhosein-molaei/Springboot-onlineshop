@@ -3,16 +3,17 @@ package com.molaei.service;
 import com.molaei.data.ProductDAO;
 import com.molaei.data.entities.Product;
 import com.molaei.models.ProductDTO;
+import lombok.extern.log4j.Log4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Transactional
 @Service
+@Log4j
 public class ProductServiceImpl implements ProductService{
 
     @Autowired
@@ -21,22 +22,28 @@ public class ProductServiceImpl implements ProductService{
     @Autowired
     ModelMapper mapper;
 
-    public void save(ProductDTO dto) {
-        Product product = mapper.map(dto, Product.class);
+    public void save(Product product) {
         productDAO.save(product);
     }
 
-    public List<ProductDTO> findAll() {
+    public List<Product> findAll() {
         List<Product> products = productDAO.findAll();
-
-        List<ProductDTO> productDTOList = products.stream()
-                .map(product -> mapper.map(product, ProductDTO.class))
-                .collect(Collectors.toList());
-        return productDTOList;
+        return products;
     }
 
     @Override
-    public void delete(ProductDTO.DELETE dto) {
-        productDAO.delete(dto.getId());
+    public void delete(Long id) {
+        log.info("in delete method of ProductDAO class with id :" + id);
+        productDAO.delete(id);
+    }
+
+    @Override
+    public List<Product> getAllProductsByBrandOrModelOrCategory(String searchTerm) {
+        return null;
+    }
+
+    @Override
+    public Product find(long productId) {
+        return productDAO.find(productId);
     }
 }

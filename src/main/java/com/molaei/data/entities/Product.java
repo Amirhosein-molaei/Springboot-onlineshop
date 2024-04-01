@@ -49,11 +49,22 @@ public class Product extends Audit implements Serializable {
     @Range(min = 0)
     private Double unitInStock;
 
+    @NotNull
+    @Range(min = 0)
+    private Double discount;
+
+    private String productStatus;
+
+    private String productCategory;
+
     @Transient
     private MultipartFile productImage;
 
     @OneToMany(mappedBy = "product")
     private List<CardItem> cardItems;
+
+    @Lob
+    private byte[] img;
 
     @Transient
     private Map<String, String> categoryList;

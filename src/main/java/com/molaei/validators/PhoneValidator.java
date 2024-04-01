@@ -13,7 +13,7 @@ public class PhoneValidator implements ConstraintValidator<Phone, String> {
     public boolean isValid(String phoneNumber, ConstraintValidatorContext constraintValidatorContext) {
         if (phoneNumber == null)
             return false;
-        if (phoneNumber.matches("09[1-9][0-9]\\d$"))
+        if (phoneNumber.matches("09[1-9][0-9]\\d{7}$"))
             return true;
         return false;
     }

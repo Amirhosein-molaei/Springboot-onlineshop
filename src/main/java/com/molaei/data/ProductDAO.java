@@ -9,5 +9,7 @@ public interface ProductDAO {
 
     List<Product> findAll();
 
-    void delete(int id);
+    void delete(Long id);
+
+    Product find(long productId);
 }
