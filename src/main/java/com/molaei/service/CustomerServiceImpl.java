@@ -50,4 +50,9 @@ public class CustomerServiceImpl implements CustomerService{
     public Customer findCustomerByUsernameAndPassword(String username, String password) {
         return customerDAO.findCustomerByUsernameAndPassword(username, password);
     }
+
+    @Override
+    public void updateCustomer(Customer customer) {
+        customerDAO.updateCustomer(customer);
+    }
 }

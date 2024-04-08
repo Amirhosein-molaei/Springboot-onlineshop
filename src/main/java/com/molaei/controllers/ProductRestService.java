@@ -9,25 +9,19 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @RestController
 @RequestMapping("/product/rest")
 public class ProductRestService {
+
     @Autowired
-    Logger logger ;
+    Logger logger;
 
-    List<ProductDTO> productDTOS = new ArrayList<ProductDTO>()
-    {{
-        add(new ProductDTO(102,"benz",1000, "home"));
-        add(new ProductDTO(21,"toyota",2000, "work"));
-    }};
-
-    @GetMapping(value = "/detail/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ProductDTO detailWithPathParam(@PathVariable("id") int id){
+    @GetMapping(value = "/get/{id}" , produces = MediaType.APPLICATION_JSON_VALUE)
+    public ProductDTO get(@PathVariable("id") int id){
         logger.debug(id);
-        //TODO get the product and add it to model and then dispatch it ti the view
-        return productDTOS.get(0);
+        ProductDTO dto = new ProductDTO(1,"Glass", 1000, "Home");
+        return dto;
     }
+
+
 }

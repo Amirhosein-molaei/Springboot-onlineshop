@@ -24,7 +24,7 @@ import org.springframework.web.servlet.view.InternalResourceViewResolver;
 import org.springframework.web.servlet.view.JstlView;
 
 @Configuration
-@ComponentScan({"com.molaei.controllers", "com.molaei.service", "com.molaei.data"})
+@ComponentScan({"com.molaei.controllers", "com.molaei.service", "com.molaei.data", "com.molaei.validators"})
 @EnableWebMvc
 public class WebConfig implements WebMvcConfigurer {
 

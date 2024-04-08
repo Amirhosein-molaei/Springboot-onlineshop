@@ -1,9 +1,7 @@
 package com.molaei.data.entities;
 
 import com.molaei.validators.Phone;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import javax.persistence.*;
 import javax.validation.Valid;
@@ -13,7 +11,8 @@ import javax.validation.constraints.Size;
 import java.io.Serializable;
 
 @Entity
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Customer extends Audit implements Serializable {
@@ -24,7 +23,7 @@ public class Customer extends Audit implements Serializable {
     private Long customerId;
 
     @NotEmpty
-    @Size(min = 5, max = 30)
+    @Size(min = 3, max = 30)
     private String customerName;
 
     @NotEmpty
@@ -46,8 +45,7 @@ public class Customer extends Audit implements Serializable {
     private Card card;
 
     @Valid
-    @OneToOne
-    @JoinColumn(name = "shippingAddressId")
+    @OneToOne(mappedBy = "customer")
     private ShippingAddress shippingAddress;
 
     @Valid

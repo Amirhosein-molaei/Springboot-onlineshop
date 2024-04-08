@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 import javax.persistence.EntityManager;
 import javax.persistence.Lob;
 import javax.persistence.PersistenceContext;
+import java.sql.SQLException;
 import java.util.List;
 
 @Repository
@@ -47,6 +48,17 @@ public class ProductDAOImpl implements ProductDAO{
         Product product = entityManager.find(Product.class, productId);
         entityManager.close();
         return product;
+    }
+
+    @Override
+    public List<Product> getAllProductByCategory(int pageNumber, String productCategory) {
+        return entityManager.createQuery("FROM Product p WHERE p.productCategory = :category").setParameter("category", productCategory).getResultList();
+    }
+
+    @Override
+    public void update(Product product) throws SQLException {
+        entityManager.merge(product);
+        entityManager.close();
     }
 
     private Session getSession(){

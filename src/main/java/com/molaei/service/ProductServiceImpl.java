@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.SQLException;
 import java.util.List;
 
 @Transactional
@@ -38,12 +39,32 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
-    public List<Product> getAllProductsByBrandOrModelOrCategory(String searchTerm) {
+    public List<Product> getAllProductsByBrandOrModelOrCategory(Integer pageNumber, String searchTerm) {
+        return null;
+    }
+
+    @Override
+    public List<Product> getAllProductByCategory(int pageNumber, String productCategory) {
+        return productDAO.getAllProductByCategory(pageNumber, productCategory);
+    }
+
+    @Override
+    public List<Product> getAllProductByBrandOrModel(int pageNumber, String searchTerm, String productCategory) {
+        return null;
+    }
+
+    @Override
+    public List<Product> getAllProductByBrandOrModelOrCategory(Integer pageNumber, String searchTerm) {
         return null;
     }
 
     @Override
     public Product find(long productId) {
         return productDAO.find(productId);
+    }
+
+    @Override
+    public void update(Product product) throws SQLException {
+        productDAO.update(product);
     }
 }

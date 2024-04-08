@@ -1,14 +1,14 @@
 package com.molaei.data.entities;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import javax.persistence.*;
 import java.io.Serializable;
 
+@SuppressWarnings("JpaDataSourceORMInspection")
 @Entity
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class CardItem extends Audit implements Serializable {
@@ -26,4 +26,7 @@ public class CardItem extends Audit implements Serializable {
     @ManyToOne
     @JoinColumn(name = "productId")
     private Product product;
+
+    private int quantity;
+    private double totalPrice;
 }

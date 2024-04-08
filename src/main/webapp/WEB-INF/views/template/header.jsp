@@ -1,5 +1,6 @@
 <%@taglib uri="http://www.springframework.org/tags" prefix="spring"%>
 <%@ page pageEncoding="utf-8" %>
+<%@ page contentType="text/html; ISO-8859-1" language="java" %>
 
 
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
@@ -108,7 +109,7 @@
                         <c:if test="${pageContext.request.userPrincipal.name == null}">
 
                             <li> <a href="<c:url  value="/login"/>"><spring:message code="login.page"/></a>   </li>
-                            <li> <a href="<c:url  value="/dummy/register"/>"><spring:message code="register.page"/></a>   </li>
+                            <li> <a href="<c:url  value="/customer/register"/>"><spring:message code="register.page"/></a>   </li>
                         </c:if>
 
 

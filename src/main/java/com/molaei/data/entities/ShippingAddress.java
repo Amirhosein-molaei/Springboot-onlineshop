@@ -4,10 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
 import javax.validation.constraints.NotEmpty;
 import java.io.Serializable;
 
@@ -39,4 +36,9 @@ public class ShippingAddress extends Audit implements Serializable {
 
     @NotEmpty
     private String streetName;
+
+    @NotEmpty
+    @OneToOne
+    @JoinColumn(name = "customerId")
+    private Customer customer;
 }

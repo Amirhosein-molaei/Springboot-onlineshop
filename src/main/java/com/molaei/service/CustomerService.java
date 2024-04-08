@@ -12,4 +12,6 @@ public interface CustomerService {
     public Customer getCustomerByCustomerId(Long customerId);
 
     public Customer findCustomerByUsernameAndPassword(String username, String password);
+
+    void updateCustomer(Customer customer);
 }
