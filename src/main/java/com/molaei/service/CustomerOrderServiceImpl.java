@@ -28,8 +28,6 @@ public class CustomerOrderServiceImpl implements CustomerOrderService{
         CustomerOrder oldCustomerOrder=customerOrderDao.getCustomerOrderByCard(card);
         if (oldCustomerOrder!=null) {
 
-
-
             oldCustomerOrder.setCustomer(card.getCustomer());
             oldCustomerOrder.setShippingAddress(card.getCustomer().getShippingAddress());
             oldCustomerOrder.setBillingAddress(card.getCustomer().getBillingAddress());
@@ -42,19 +40,16 @@ public class CustomerOrderServiceImpl implements CustomerOrderService{
             customerOrder.setShippingAddress(card.getCustomer().getShippingAddress());
             customerOrder.setBillingAddress(card.getCustomer().getBillingAddress());
 
-
-
-
             customerOrderDao.save(customerOrder);
         }
     }
 
     @Transactional(readOnly = true)
     @Override
-    public double getCustomerOrderGrandTotal(long cartId) {
+    public double getCustomerOrderGrandTotal(long cardId) {
 
         double grandTotal=0;
-        Card card =cartService.getCardById(cartId);
+        Card card =cartService.getCardById(cardId);
 
 
         List<CardItem> cartItems= card.getCardItems();
@@ -82,12 +77,12 @@ public class CustomerOrderServiceImpl implements CustomerOrderService{
     @Transactional(readOnly = true)
     @Override
     public CustomerOrder getCustomerOrderById(long customerOrderId) {
-        return customerOrderDao.find(customerOrderId);
+        return customerOrderDao.findById(customerOrderId).get();
     }
 
     @Transactional
     @Override
     public void deleteCustomerOrderById(long customerOrderId) {
-        customerOrderDao.delete(customerOrderId);
+        customerOrderDao.deleteById(customerOrderId);
     }
 }

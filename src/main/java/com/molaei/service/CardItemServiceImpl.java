@@ -27,7 +27,7 @@ public class CardItemServiceImpl implements CardItemService{
     @Transactional
     @Override
     public void deleteCardItem(CardItem cardItem) {
-        cardItemDAO.deleteCartItemById(cardItem.getCartItemId());
+        cardItemDAO.deleteByCardItemId(cardItem.getCardItemId());
     }
 
     @Transactional
@@ -44,13 +44,13 @@ public class CardItemServiceImpl implements CardItemService{
     @Override
     public CardItem getCardItemByProduct(long productId) {
 
-        List<CardItem> cartItems=cardItemDAO.findUserByProduct(productService.find(productId));
-        return cartItems.get(0);
+        List<CardItem> cardItems=cardItemDAO.findUserByProduct(productService.getProductById(productId));
+        return cardItems.get(0);
     }
 
     @Transactional(readOnly = true)
     @Override
     public List<CardItem> findAllCardItemsByCard(Card card) {
-        return cardItemDAO.findAllCartItemsByCart(card);
+        return cardItemDAO.findAllByCard(card);
     }
 }

@@ -2,26 +2,32 @@ package com.molaei.service;
 
 import com.molaei.data.entities.Product;
 import com.molaei.models.ProductDTO;
+import org.springframework.data.domain.Page;
 
 import java.sql.SQLException;
 import java.util.List;
 
 public interface ProductService {
-    void save(Product product);
 
-    List<Product> findAll();
+    void addProduct(Product product);
 
-    void delete(Long id);
+    Page<Product> getAllProduct(Integer pageNumber);
 
-    List<Product> getAllProductsByBrandOrModelOrCategory(Integer pageNumber, String searchTerm);
+    List<Product> getAllProduct();
 
-    List<Product> getAllProductByCategory(int pageNumber, String productCategory);
+    Product getProductById(long productId);
 
-    List<Product> getAllProductByBrandOrModel(int pageNumber, String searchTerm, String productCategory);
+    void updateProduct(Product product);
 
-    List<Product> getAllProductByBrandOrModelOrCategory(Integer pageNumber, String searchTerm);
+    void deleteProduct(long productId);
 
-    Product find(long productId);
+    List<Product> getAllProductByCategory(String category);
 
-    void update(Product product) throws SQLException;
+    Page<Product> getAllProductByCategory(Integer pageNumber, String category);
+
+    Page<Product> getAllProductByBrandOrModel(Integer pageNumber, String searchTerm, String category);
+
+    Page<Product> getAllProductByBrandOrModelOrCategory(Integer pageNumber, String searchTerm);
+
+    public List<Product> getAllProductByBrandOrModelOrCategory(String searchTerm);
 }

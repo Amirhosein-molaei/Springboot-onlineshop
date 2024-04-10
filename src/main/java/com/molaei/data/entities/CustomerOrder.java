@@ -20,7 +20,7 @@ public class CustomerOrder extends Audit implements Serializable {
     private long customerOrderId;
 
     @OneToOne
-    @JoinColumn(name="cartId")
+    @JoinColumn(name="cardId")
     private Card card;
 
     @OneToOne

@@ -93,7 +93,7 @@
         <dependency>
             <groupId>org.springframework.data</groupId>
             <artifactId>spring-data-jpa</artifactId>
-            <version>3.2.4</version>
+            <version>2.6.9</version>
         </dependency>
 
         <!--        Spring Security -->
@@ -124,6 +124,13 @@
         </dependency>
 
 <!--        Spring Security End-->
+
+<!--        Spring Web Flow-->
+            <dependency>
+                <groupId>org.springframework.webflow</groupId>
+                <artifactId>spring-webflow</artifactId>
+                <version>2.5.1.RELEASE</version>
+            </dependency>
 
         <dependency>
             <groupId>mysql</groupId>

@@ -1,18 +1,16 @@
 package com.molaei.data;
 
 import com.molaei.data.entities.Customer;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-public interface CustomerDAO {
-    public void save(Customer customer);
+@Repository
+public interface CustomerDAO extends JpaRepository<Customer, Long> {
+
     public Customer findUserByusername(String username);
-
-    List<Customer> findAll();
-
-    public Customer findOne(long customerId);
 
     Customer findCustomerByUsernameAndPassword(String username, String password);
 
-    void updateCustomer(Customer customer);
 }

@@ -23,6 +23,6 @@ public class AuthoritiesServiceImpl implements AuthoritiesService{
     @Override
     public Authorities findAuthoritiesByUsername(String username) {
 
-        return authoritiesDao.findAuthoritiesByUsername(username);
+        return authoritiesDao.findAllByUsername(username);
     }
 }

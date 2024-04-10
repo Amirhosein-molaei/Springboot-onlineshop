@@ -21,21 +21,21 @@ public class OrderController implements HandlerExceptionResolver {
     @Autowired
     private CardService cardService;
 
-    @RequestMapping("/order/{cartId}")
-    public String createOrder(@PathVariable("cartId")long cartId){
+    @RequestMapping("/order/{cardId}")
+    public String createOrder(@PathVariable("cardId")long cardId){
 
         CustomerOrder customerOrder=new CustomerOrder();
 
-        Card cart= cardService.getCardById(cartId);
-        customerOrder.setCard(cart);
+        Card card = cardService.getCardById(cardId);
+        customerOrder.setCard(card);
 
-        Customer customer=cart.getCustomer();
+        Customer customer= card.getCustomer();
         customerOrder.setCustomer(customer);
         customerOrder.setBillingAddress(customer.getBillingAddress());
         customerOrder.setShippingAddress(customer.getShippingAddress());
 
         //customerOrderService.addCustomerOrder(customerOrder);
-        return "redirect:/checkout?cartId="+cartId;
+        return "redirect:/checkout?cardId="+cardId;
     }
 
     public ModelAndView resolveException(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {

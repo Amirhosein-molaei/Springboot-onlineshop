@@ -1,8 +1,9 @@
 package com.molaei.service;
 
-import com.molaei.data.CustomerDAOImpl;
+import com.molaei.data.CustomerDAO;
 import com.molaei.data.entities.Customer;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,18 +13,18 @@ import java.util.List;
 public class CustomerServiceImpl implements CustomerService{
 
     @Autowired
-    private CustomerDAOImpl customerDAO;
+    private CustomerDAO customerDAO;
 
-//    @Autowired
-//    private PasswordEncoder passwordEncoder;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @Transactional
     @Override
     public void addCustomer(Customer customer) {
-        //		if(customer.getPassword()!=null){
-//			String pass=customer.getPassword();
-//			customer.setPassword(passwordEncoder.encode(pass));
-//		}
+        		if(customer.getPassword()!=null){
+			String pass=customer.getPassword();
+			customer.setPassword(passwordEncoder.encode(pass));
+		}
         customerDAO.save(customer);
     }
 
@@ -42,7 +43,7 @@ public class CustomerServiceImpl implements CustomerService{
     @Transactional(readOnly = true)
     @Override
     public Customer getCustomerByCustomerId(Long customerId) {
-        return customerDAO.findOne(customerId);
+        return customerDAO.findById(customerId).get();
     }
 
     @Transactional(readOnly = true)
@@ -53,6 +54,6 @@ public class CustomerServiceImpl implements CustomerService{
 
     @Override
     public void updateCustomer(Customer customer) {
-        customerDAO.updateCustomer(customer);
+        customerDAO.save(customer);
     }
 }

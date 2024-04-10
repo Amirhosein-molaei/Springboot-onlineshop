@@ -96,7 +96,7 @@
 
 
 
-                                <li> <a href="<c:url value="/customer/cart"/>"><spring:message code="cart.page"/></a>  </li>
+                                <li> <a href="<c:url value="/customer/card"/>"><spring:message code="cart.page"/></a>  </li>
 
                             </c:if>
 

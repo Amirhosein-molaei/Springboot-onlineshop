@@ -1,5 +1,6 @@
 package com.molaei.data.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 import org.hibernate.validator.constraints.Range;
 import org.springframework.web.multipart.MultipartFile;
@@ -13,7 +14,8 @@ import java.util.List;
 import java.util.Map;
 
 @Entity
-@Data
+@Getter
+@Setter
 @AllArgsConstructor
 public class Product extends Audit implements Serializable {
 
@@ -60,7 +62,8 @@ public class Product extends Audit implements Serializable {
     @Transient
     private MultipartFile productImage;
 
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JsonIgnore
     private List<CardItem> cardItems;
 
     @Lob

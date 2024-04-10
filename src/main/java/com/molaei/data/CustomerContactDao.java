@@ -1,22 +1,10 @@
 package com.molaei.data;
 
 import com.molaei.data.entities.CustomerContact;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
+@Repository
+public interface CustomerContactDao extends JpaRepository<CustomerContact, Long> {
 
-public interface CustomerContactDao {
-    public void addNewMessage(CustomerContact customerContact);
-
-    public void deleteMessageById(long customerContactId);
-
-    public List<CustomerContact> getAllCustomerContact();
-
-
-    List<CustomerContact> getAllCustomerMessage(Integer pageNumber);
-
-    void save(CustomerContact customerContact);
-
-    void delete(long customerContactId);
-
-    List<CustomerContact> findAll();
 }

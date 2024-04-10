@@ -3,6 +3,8 @@ package com.molaei.service;
 import com.molaei.data.CustomerContactDao;
 import com.molaei.data.entities.CustomerContact;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,7 +27,7 @@ public class CustomerContactServiceImpl implements CustomerContactService{
     @Transactional
     @Override
     public void deleteMessageById(long customerContactId) {
-        customerContactDao.deleteMessageById(customerContactId);
+        customerContactDao.deleteById(customerContactId);
     }
 
     @Transactional(readOnly = true)
@@ -36,7 +38,11 @@ public class CustomerContactServiceImpl implements CustomerContactService{
 
     @Transactional(readOnly = true)
     @Override
-    public List<CustomerContact> getAllCustomerMessage(Integer pageNumber) {
-        return customerContactDao.findAll();
+    public Page<CustomerContact> getAllCustomerMessage(Integer pageNumber) {
+
+        PageRequest pageRequest = PageRequest.of(pageNumber-1, PAGE_ELEMENT_SIZE);
+
+
+        return customerContactDao.findAll(pageRequest);
     }
 }

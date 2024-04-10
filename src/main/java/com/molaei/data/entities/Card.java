@@ -1,5 +1,6 @@
 package com.molaei.data.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 
 import javax.persistence.*;
@@ -22,9 +23,10 @@ public class Card extends Audit implements Serializable {
 
     @OneToOne()
     @JoinColumn(name = "customerId")
+    @JsonIgnore
     private Customer customer;
 
-    @OneToMany(mappedBy = "card")
+    @OneToMany(mappedBy = "card", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<CardItem> cardItems;
 
     private double grandTotal;

@@ -1,18 +1,13 @@
 package com.molaei.data;
 
 import com.molaei.data.entities.Card;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-public interface CardDAO {
+@Repository
+public interface CardDAO extends JpaRepository<Card, Long> {
 
-    Card findUserByCardId(long cardId);
-
-    void save(Card card);
-
-    List<Card> findAll();
-
-    void delete(long id);
-
-    Card find(long id);
+    Card findCardByCustomer_CustomerId(long cardId);
 }

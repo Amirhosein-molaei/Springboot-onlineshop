@@ -1,19 +1,18 @@
 package com.molaei.data.entities;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotEmpty;
 import java.io.Serializable;
 
 @Entity
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class ShippingAddress extends Audit implements Serializable {
-    private static final Long serialVersionUID = 105L;
+    private static final Long serialVersionUID = 106L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -36,9 +35,4 @@ public class ShippingAddress extends Audit implements Serializable {
 
     @NotEmpty
     private String streetName;
-
-    @NotEmpty
-    @OneToOne
-    @JoinColumn(name = "customerId")
-    private Customer customer;
 }

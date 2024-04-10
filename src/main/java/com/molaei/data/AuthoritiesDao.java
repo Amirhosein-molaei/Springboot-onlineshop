@@ -1,9 +1,11 @@
 package com.molaei.data;
 
 import com.molaei.data.entities.Authorities;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-public interface AuthoritiesDao {
+@Repository
+public interface AuthoritiesDao extends JpaRepository<Authorities, Long> {
 
-    Authorities findAuthoritiesByUsername(String username);
-    void save(Authorities authorities);
+    Authorities findAllByUsername(String username);
 }

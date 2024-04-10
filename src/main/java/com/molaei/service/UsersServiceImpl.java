@@ -18,8 +18,9 @@ public class UsersServiceImpl implements UsersService{
         usersDAO.save(users);
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Users findUserByUsername(String username) {
-        return usersDAO.findUserByUsername(username);
+        return usersDAO.findByUsername(username);
     }
 }

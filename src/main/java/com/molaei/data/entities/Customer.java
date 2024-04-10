@@ -13,10 +13,8 @@ import java.io.Serializable;
 @Entity
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
-public class Customer extends Audit implements Serializable {
-    private static final Long serialVersionUID = 100L;
+public class Customer implements Serializable {
+    private static final Long serialVersionUID = 3L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -41,15 +39,17 @@ public class Customer extends Audit implements Serializable {
 
     private boolean enabled;
 
-    @OneToOne(mappedBy = "customer")
-    private Card card;
-
     @Valid
-    @OneToOne(mappedBy = "customer")
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinColumn(name = "shippingAddressId")
     private ShippingAddress shippingAddress;
 
     @Valid
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinColumn(name = "billingAddressId")
     private BillingAddress billingAddress;
+
+    @OneToOne
+    @JoinColumn(name="cardId")
+    private Card card;
 }

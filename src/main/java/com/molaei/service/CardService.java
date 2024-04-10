@@ -10,5 +10,7 @@ public interface CardService {
 
     public Card getCardById(long cardId);
 
+    public Card getCardByCustomerId(long customerId);
+
     Card validateCustomer(long cardId) throws IOException;
 }

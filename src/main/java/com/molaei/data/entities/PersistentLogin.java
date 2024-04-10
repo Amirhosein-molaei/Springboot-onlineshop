@@ -1,13 +1,15 @@
 package com.molaei.data.entities;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.security.web.authentication.rememberme.PersistentRememberMeToken;
 
-import javax.persistence.Column;
-import javax.persistence.Id;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
+import javax.persistence.*;
 import java.util.Date;
-
+@Getter
+@Setter
+@Entity
+@Table(name="persistent_logins")
 public class PersistentLogin {
 
     @Column(nullable = false,length = 64)

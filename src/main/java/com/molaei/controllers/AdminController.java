@@ -5,6 +5,7 @@ import com.molaei.exeptions.CustomError;
 import com.molaei.service.*;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -50,13 +51,23 @@ public class AdminController implements HandlerExceptionResolver {
     @RequestMapping("/productManagement/{pageNumber}")
     public String productManagement(@PathVariable Integer pageNumber, Model model){
 
-        List<Product> products=productService.findAll();
+        Page<Product> page = productService.getAllProduct(pageNumber);
+
+        int currentPageNumber = page.getNumber() + 1;
+        int beginIndex = Math.max(1, currentPageNumber - 6);
+        int endIndex = Math.max(beginIndex + 10, page.getTotalPages());
+
+        List<Product> products = new ArrayList<>();
+
+        for (Product product : page) {
+            products.add(product);
+        }
 
         model.addAttribute("products",products);
-        model.addAttribute("totalPages",1);
-        model.addAttribute("currentPageNumber",1);
-        model.addAttribute("beginIndex",1);
-        model.addAttribute("endIndex",1);
+        model.addAttribute("totalPages",page.getTotalPages());
+        model.addAttribute("currentPageNumber",currentPageNumber);
+        model.addAttribute("beginIndex",beginIndex);
+        model.addAttribute("endIndex",endIndex);
 
         return "productInventory";
     }
@@ -65,7 +76,28 @@ public class AdminController implements HandlerExceptionResolver {
     @RequestMapping(value="/productManagement/search/{pageNumber}",method= RequestMethod.POST)
     public String productSearch(@RequestParam("searchTerm")String searchTerm,@PathVariable Integer pageNumber,Model model){
 
-        List<Product> products=productService.getAllProductsByBrandOrModelOrCategory(pageNumber, searchTerm);
+//        Page<Product> page=productService.getAllProductByBrandOrModelOrCategory(pageNumber, searchTerm);
+        List<Product> products=productService.getAllProductByBrandOrModelOrCategory (searchTerm);
+
+//        int currentPageNumber=page.getNumber()+1;
+//        int beginIndex=Math.max(1, currentPageNumber-6);
+//        int endIndex=Math.min(beginIndex+10, page.getTotalPages());
+//
+//
+//
+//        List<Product> products=new ArrayList<>();
+//
+//
+//
+//        for (Product product : page) {
+//            products.add(product);
+//        }
+
+//        model.addAttribute("products",products);
+//        model.addAttribute("totalPages",page.getTotalPages());
+//        model.addAttribute("currentPageNumber",currentPageNumber);
+//        model.addAttribute("beginIndex",beginIndex);
+//        model.addAttribute("endIndex",endIndex);
 
         model.addAttribute("products",products);
         model.addAttribute("totalPages",1);
@@ -143,11 +175,11 @@ public class AdminController implements HandlerExceptionResolver {
     @RequestMapping("/customerMessages/{pageNumber}")
     public String customerMessage(@PathVariable Integer pageNumber,Model model){
 
-        List<CustomerContact> page=customerContactService.getAllCustomerMessage(pageNumber);
+        Page<CustomerContact> page=customerContactService.getAllCustomerMessage(pageNumber);
 
-        int currentPageNumber=1;
-        int beginIndex=1;
-        int endIndex=1;
+        int currentPageNumber = page.getNumber()+1;
+        int beginIndex = Math.max(1, currentPageNumber-5);
+        int endIndex = Math.max(beginIndex+10, page.getTotalPages());
 
         List<CustomerContact> customerContacts=new ArrayList<>();
 
@@ -160,7 +192,7 @@ public class AdminController implements HandlerExceptionResolver {
         }
 
         model.addAttribute("customerContacts",customerContacts);
-        model.addAttribute("totalPages",1);
+        model.addAttribute("totalPages",page.getTotalPages());
         model.addAttribute("currentPageNumber",currentPageNumber);
         model.addAttribute("beginIndex",beginIndex);
         model.addAttribute("endIndex",endIndex);

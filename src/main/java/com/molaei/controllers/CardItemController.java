@@ -67,7 +67,7 @@ public class CardItemController  implements HandlerExceptionResolver {
         Customer customer=customerService.findCustomerByUsername(activeUser.getUsername());
 //		Cart cart=customer.getCart();
         Card card = cardService.getCardById(customer.getCustomerId());
-        Product product=productService.find(productId);
+        Product product=productService.getProductById(productId);
 
 
         List<CardItem> cardItems= card.getCardItems();
@@ -110,11 +110,11 @@ public class CardItemController  implements HandlerExceptionResolver {
     @ResponseStatus(value= HttpStatus.OK)
     public void removeItem(@PathVariable("productId") int productId){
         System.out.println("--------------hahah----------------");
-        CardItem cartItem= cardItemService.getCardItemByProduct(productId);
+        CardItem cardItem= cardItemService.getCardItemByProduct(productId);
 
-        System.out.println("C:"+cartItem.getTotalPrice());
-        System.out.println(cartItem);
-        cardItemService.deleteCardItem(cartItem);
+        System.out.println("C:"+cardItem.getTotalPrice());
+        System.out.println(cardItem);
+        cardItemService.deleteCardItem(cardItem);
         System.out.println("c:hpoihpoifihihitih-----------");
     }
 
@@ -132,8 +132,8 @@ public class CardItemController  implements HandlerExceptionResolver {
 
 
     public ModelAndView resolveException(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
-        ModelAndView modelAndView=new ModelAndView();
-        CustomError error=new CustomError();
+        ModelAndView modelAndView = new ModelAndView();
+        CustomError error = new CustomError();
 
         if (ex instanceof IllegalArgumentException) {
 

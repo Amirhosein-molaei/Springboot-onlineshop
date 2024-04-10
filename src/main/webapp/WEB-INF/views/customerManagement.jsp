@@ -32,8 +32,8 @@
       <c:forEach items="${customers}" var="customer">
         <tr>
           <td>${customer.customerName}</td>
-          <td>${customer.customerEmailAddress}</td>
-          <td>${customer.customerPhoneNumber}</td>
+          <td>${customer.customerEmail}</td>
+          <td>${customer.customerPhoneNumebr}</td>
           <td>${customer.username}</td>
           <td>${customer.enabled}</td>
           <td><a href=" <spring:url value="/admin/customerManagement/address/${customer.customerId}"/>"><span class="glyphicon glyphicon-info-sign"></span></a></td>

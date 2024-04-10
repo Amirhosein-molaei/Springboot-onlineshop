@@ -2,6 +2,7 @@ package com.molaei.models;
 
 
 import lombok.*;
+import org.springframework.stereotype.Component;
 
 import javax.validation.constraints.Min;
 import javax.validation.constraints.Size;
@@ -13,6 +14,7 @@ import java.util.Map;
 @Getter
 @Setter
 @AllArgsConstructor
+@Component
 public class ProductDTO {
 
     private int id;
@@ -48,6 +50,6 @@ public class ProductDTO {
 
     @Data
     public static class DELETE{
-        private int id;
+        private long id;
     }
 }

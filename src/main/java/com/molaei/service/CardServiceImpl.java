@@ -14,6 +14,9 @@ public class CardServiceImpl implements CardService{
     @Autowired
     CardDAO cardDAO;
 
+    @Autowired
+    CustomerOrderService customerOrderService;
+
     @Transactional
     @Override
     public void addCard(Card card) {
@@ -23,13 +26,42 @@ public class CardServiceImpl implements CardService{
     @Transactional(readOnly = true)
     @Override
     public Card getCardById(long cardId) {
-        return cardDAO.find(cardId);
+        return cardDAO.findById(cardId).get();
     }
+
 
     @Transactional(readOnly = true)
     @Override
-    public Card validateCustomer(long cartId) throws IOException {
-        return null;
+    public Card getCardByCustomerId(long customerId) {
+        return cardDAO.findCardByCustomer_CustomerId(customerId);
+    }
+
+
+
+    @Transactional(readOnly = true)
+    @Override
+    public Card validateCustomer(long cardId) throws IOException {
+        Card card = getCardById(cardId);
+
+        if (card == null || card.getCardItems().size() == 0){
+            throw new IOException(card+"");
+        }
+
+        updateCard(card);
+        return getCardById(cardId);
+    }
+
+
+
+    private Card updateCard(Card card) {
+        double grandTotal = 0;
+
+        grandTotal = customerOrderService.getCustomerOrderGrandTotal(card.getCartId());
+
+        card.setGrandTotal(grandTotal);
+        cardDAO.save(card);
+
+        return card;
     }
 
 }

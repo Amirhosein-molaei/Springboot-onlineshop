@@ -1,5 +1,6 @@
 package com.molaei.data.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 
 import javax.persistence.*;
@@ -17,10 +18,11 @@ public class CardItem extends Audit implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long cartItemId;
+    private Long cardItemId;
 
     @ManyToOne
     @JoinColumn(name = "cardId")
+    @JsonIgnore
     private Card card;
 
     @ManyToOne

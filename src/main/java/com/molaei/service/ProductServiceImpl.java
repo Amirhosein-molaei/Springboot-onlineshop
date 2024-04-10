@@ -2,69 +2,123 @@ package com.molaei.service;
 
 import com.molaei.data.ProductDAO;
 import com.molaei.data.entities.Product;
-import com.molaei.models.ProductDTO;
 import lombok.extern.log4j.Log4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.sql.SQLException;
 import java.util.List;
 
-@Transactional
 @Service
 @Log4j
 public class ProductServiceImpl implements ProductService{
 
-    @Autowired
-    ProductDAO productDAO;
+    private static final int PAGE_ELEMENT_SIZE_ADMIN=12;
+
+    private static final int PAGE_ELEMENT_SIZE_CUSTOMER=12;
 
     @Autowired
-    ModelMapper mapper;
+    private ProductDAO productDAO;
 
-    public void save(Product product) {
+    @Transactional()
+    @Override
+    public void addProduct(Product product) {
+
         productDAO.save(product);
+
     }
 
-    public List<Product> findAll() {
-        List<Product> products = productDAO.findAll();
-        return products;
-    }
 
+    @Transactional(readOnly = true)
     @Override
-    public void delete(Long id) {
-        log.info("in delete method of ProductDAO class with id :" + id);
-        productDAO.delete(id);
+    public Product getProductById(long productId) {
+
+        return productDAO.findById(productId).orElseThrow(RuntimeException::new);
     }
 
+    @Transactional()
     @Override
-    public List<Product> getAllProductsByBrandOrModelOrCategory(Integer pageNumber, String searchTerm) {
-        return null;
+    public void updateProduct(Product product) {
+
+        productDAO.save(product);
+
     }
 
+    @Transactional()
     @Override
-    public List<Product> getAllProductByCategory(int pageNumber, String productCategory) {
-        return productDAO.getAllProductByCategory(pageNumber, productCategory);
+    public void deleteProduct(long productId) {
+
+        productDAO.deleteById(productId);
+
     }
 
+    @Transactional(readOnly = true)
     @Override
-    public List<Product> getAllProductByBrandOrModel(int pageNumber, String searchTerm, String productCategory) {
-        return null;
+    public List<Product> getAllProductByCategory(String category) {
+
+        return productDAO.findAllByProductCategory(category);
     }
 
+    @Transactional(readOnly = true)
     @Override
-    public List<Product> getAllProductByBrandOrModelOrCategory(Integer pageNumber, String searchTerm) {
-        return null;
+    public List<Product> getAllProduct() {
+
+        return (List<Product>) productDAO.findAll();
     }
 
+    @Transactional(readOnly = true)
     @Override
-    public Product find(long productId) {
-        return productDAO.find(productId);
+    public Page<Product> getAllProduct(Integer pageNumber) {
+
+
+        PageRequest pageRequest=PageRequest.of(pageNumber-1, PAGE_ELEMENT_SIZE_ADMIN);
+
+        return productDAO.findAll(pageRequest);
     }
 
+    @Transactional(readOnly = true)
     @Override
-    public void update(Product product) throws SQLException {
-        productDAO.update(product);
+    public Page<Product> getAllProductByCategory(Integer pageNumber, String category) {
+
+        Pageable pageable=createPageRequest(pageNumber-1,PAGE_ELEMENT_SIZE_CUSTOMER);
+
+        return productDAO.findAllByProductCategory(category,pageable);
     }
+
+
+    private Pageable createPageRequest(int pageNumber, int size) {
+        return PageRequest.of(pageNumber,size);
+    }
+
+
+    @Transactional(readOnly = true)
+    @Override
+    public Page<Product> getAllProductByBrandOrModel(Integer pageNumber, String searchTerm, String category) {
+
+        Pageable pageable=createPageRequest(pageNumber-1, PAGE_ELEMENT_SIZE_CUSTOMER);
+        return productDAO.findAllByProductBrandOrProductModel(searchTerm, category, pageable);
+    }
+
+
+    @Transactional(readOnly = true)
+    @Override
+    public Page<Product> getAllProductByBrandOrModelOrCategory(Integer pageNumber, String searchTerm) {
+
+        Pageable pageable=createPageRequest(pageNumber-1, PAGE_ELEMENT_SIZE_ADMIN);
+
+
+        return productDAO.findAllByProductBrandOrProductModelOrProductCategory(searchTerm, pageable);
+    }
+
+    @Transactional(readOnly = true)
+    @Override
+    public List<Product> getAllProductByBrandOrModelOrCategory(String searchTerm) {
+
+        return productDAO.findAllByProductBrandOrProductModelOrProductCategory(searchTerm);
+    }
+
+
 }

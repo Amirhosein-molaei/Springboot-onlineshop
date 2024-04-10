@@ -1,5 +1,6 @@
 package com.molaei.config;
 
+import com.molaei.validators.ProductFormValidator;
 import org.apache.log4j.Logger;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.InjectionPoint;
@@ -92,5 +93,10 @@ public class WebConfig implements WebMvcConfigurer {
         CommonsMultipartResolver resolver = new CommonsMultipartResolver();
         resolver.setMaxUploadSize(5*1024*1024); // 5MB
         return resolver;
+    }
+
+    @Bean
+    public ProductFormValidator productFormValidator(){
+        return new ProductFormValidator();
     }
 }

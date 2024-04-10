@@ -30,17 +30,17 @@ public class CardController implements HandlerExceptionResolver {
     private CardService cardService;
 
     @RequestMapping
-    public String getCart(@AuthenticationPrincipal User activeUser){
+    public String getCard(@AuthenticationPrincipal User activeUser){
         Customer customer = customerService.findCustomerByUsername(activeUser.getUsername());
 //	        long cartId = customer.getCart().getCartId();
-        Card card = cardService.getCardById(customer.getCustomerId());
+        Card card = cardService.getCardByCustomerId(customer.getCustomerId());
         long cardId = card.getCartId();
 
         return "redirect:/customer/cart/" + cardId;
     }
 
-    @RequestMapping("/{cartId}")
-    public String getCartRedirect(@PathVariable(value = "cartId") long cardId, Model model){
+    @RequestMapping("/{cardId}")
+    public String getCardRedirect(@PathVariable(value = "cardId") long cardId, Model model){
         model.addAttribute("cardId", cardId);
 
         return "card";
