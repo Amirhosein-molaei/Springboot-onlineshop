@@ -9,8 +9,10 @@ import com.molaei.service.CardItemService;
 import com.molaei.service.CardService;
 import com.molaei.service.CustomerService;
 import com.molaei.service.ProductService;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +25,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/rest/card")
-public class CardItemController  implements HandlerExceptionResolver {
+public class CardItemController {
 
     @Autowired
     CardService cardService;
@@ -38,7 +40,7 @@ public class CardItemController  implements HandlerExceptionResolver {
     CardItemService cardItemService;
 
     //GET CART FOR REST SERVICE
-    @ResponseBody
+    @ApiOperation(value = "find card by id", response = Card.class, produces = MediaType.APPLICATION_JSON_VALUE)
     @GetMapping("/{cardId}")
     public Card getCardById(@PathVariable("cardId")int cardId){
 
@@ -130,23 +132,8 @@ public class CardItemController  implements HandlerExceptionResolver {
     @ResponseStatus(value= HttpStatus.BAD_REQUEST,reason="Illegal request,please verify your payload")
     public void handleServerErrors(Exception e){}
 
+    @ExceptionHandler(RuntimeException.class)
+    @ResponseStatus(value= HttpStatus.NOT_FOUND,reason="not found")
+    public void handleServerNotFoundErrors(RuntimeException e){}
 
-    public ModelAndView resolveException(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
-        ModelAndView modelAndView = new ModelAndView();
-        CustomError error = new CustomError();
-
-        if (ex instanceof IllegalArgumentException) {
-
-            error.setMessage("Internal server error");
-            modelAndView.addObject("customError", error);
-            modelAndView.setViewName("error_page");
-            return  modelAndView;
-
-        }
-        error.setMessage("Your request is not valid.Please Enter a valid request.");
-        modelAndView.addObject("customError", error);
-        modelAndView.setViewName("error_page");
-
-        return modelAndView;
-    }
 }

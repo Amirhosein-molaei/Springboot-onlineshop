@@ -23,10 +23,20 @@ import org.springframework.web.servlet.i18n.CookieLocaleResolver;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 import org.springframework.web.servlet.view.InternalResourceViewResolver;
 import org.springframework.web.servlet.view.JstlView;
+import springfox.documentation.builders.PathSelectors;
+import springfox.documentation.builders.RequestHandlerSelectors;
+import springfox.documentation.service.ApiInfo;
+import springfox.documentation.service.Contact;
+import springfox.documentation.spi.DocumentationType;
+import springfox.documentation.spring.web.plugins.Docket;
+import springfox.documentation.swagger2.annotations.EnableSwagger2;
+
+import java.util.Collections;
 
 @Configuration
 @ComponentScan({"com.molaei.controllers", "com.molaei.service", "com.molaei.data", "com.molaei.validators"})
 @EnableWebMvc
+@EnableSwagger2
 public class WebConfig implements WebMvcConfigurer {
 
     @Bean
@@ -42,6 +52,8 @@ public class WebConfig implements WebMvcConfigurer {
     // this method configs mappings for resources folder. if it doesn't exist, resources such as css and js won't apply
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/resources/**").addResourceLocations("/WEB-INF/resources/");
+        registry.addResourceHandler("swagger-ui.html").addResourceLocations("classpath:/META-INF/resources/");
+        registry.addResourceHandler("/webjars/**").addResourceLocations("classpath:/META-INF/resources/webjars/");
     }
 
     // *** logger with different class names ***
@@ -98,5 +110,28 @@ public class WebConfig implements WebMvcConfigurer {
     @Bean
     public ProductFormValidator productFormValidator(){
         return new ProductFormValidator();
+    }
+
+    @Bean
+    public Docket api(){
+        return new Docket(DocumentationType.SWAGGER_2)
+                .select()
+                .apis(RequestHandlerSelectors.any())
+//                .apis(RequestHandlerSelectors.basePackage("com.molaei.controllers"))
+                .paths(PathSelectors.ant("/rest/**"))
+                .build()
+                .apiInfo(apiInfo());
+    }
+
+    public ApiInfo apiInfo(){
+        return new ApiInfo(
+                "Online Shop Rest API",
+                "This is rest api for crud operation on customer cart",
+                "Api 1.0",
+                "Term of service",
+                new Contact("Amirhosein Molaei", "http://amirmolaei.work.ir", "amirhoseynmlx64@gmail.com").toString(),
+                "License api Url",
+                Collections.emptyList().toString()
+                );
     }
 }

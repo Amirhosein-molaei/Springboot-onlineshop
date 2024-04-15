@@ -42,6 +42,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
         http.authorizeRequests().antMatchers("/admin/**").access("hasRole('ADMIN')")
                 .antMatchers("/admin/**").access("hasRole('ADMIN')")
 //                .antMatchers("/customer/**").access("hasRole('USER')")
+                .antMatchers("/swagger-ui.html").anonymous()
 
                 .and()
 

@@ -26,7 +26,7 @@ public class CardServiceImpl implements CardService{
     @Transactional(readOnly = true)
     @Override
     public Card getCardById(long cardId) {
-        return cardDAO.findById(cardId).get();
+        return cardDAO.findById(cardId).orElseThrow(() -> new RuntimeException());
     }
 
 

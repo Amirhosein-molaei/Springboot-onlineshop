@@ -12,11 +12,10 @@
     <!-- add card to CustomerOrder using requestParameter cardId-->
 
     <action-state id="addCardToOrder">
-        <evaluate expression="cardServiceImpl.validateCustomer(requestParameters.cardId)" result="order.card" />
+        <evaluate expression="CardServiceImpl.validateCustomer(requestParameters.cardId)" result="order.card" />
         <transition to="InvalidCartWarning" on-exception="java.io.IOException"/>
         <transition to="collectCustomerInfo" />
     </action-state>
-
 
 
     <view-state id="collectCustomerInfo" view="collectCustomerInfo.jsp" model="order">
